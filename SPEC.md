@@ -45,7 +45,7 @@ Vedi `vaglio --help`. Codici d'uscita: 0 ok; 1 non integrabile; 2 errore d'uso o
 
 ## Stack
 Java 25 LTS (Temurin 25.0.5), `javac`/`jar` da script (`build.sh`, `build.ps1`), nessuna
-dipendenza. CI GitHub Actions su Linux, Windows, macOS (azioni fissate per SHA:
+dipendenza. CI GitHub Actions su Linux (Windows e macOS non in CI per risparmiare minuti; Windows verificato in locale) (azioni fissate per SHA:
 actions/checkout v7.0.1, actions/setup-java v6.1.0).
 
 ## Sicurezza
