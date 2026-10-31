@@ -25,7 +25,7 @@ Non ancora: server/API, interfaccia web, differenze semantiche, commenti, colleg
 con Trama (vedi SPEC.md, roadmap).
 
 ### Requisiti
-JDK 25 (testato con Temurin 25.0.5) e git nel `PATH`. Windows, Linux, macOS.
+JDK 25 (testato con Temurin 25.0.5) e git nel `PATH`. Windows, Linux, macOS (CI solo su Linux, Windows verificato in locale).
 
 ### Build e test
 ```
