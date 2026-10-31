@@ -8,7 +8,49 @@ nostro, senza librerie di terzi, per Windows, Linux e macOS.
 Prodotto **indipendente** da Trama (`E:\repo\trama`): ci parla tramite API e può
 funzionare anche con git durante la transizione. Serve tutti i progetti di Light.
 
-Stato: progetto. Nessun codice ancora.
+Stato: **primo nucleo funzionante (v0.1.0)**, funziona su repository git. Il resto di
+questo documento descrive la direzione del prodotto (roadmap in [SPEC.md](SPEC.md)).
+
+## Nucleo attuale
+Implementato e testato (Java, solo JDK, nessuna libreria di terzi):
+- **Coda di revisione** per persona e IA, con priorita 1-3, su rami di un repository git.
+- **Classificazione banale / normale / sensibile** per percorso e tipo file, con regole
+  per cartella in `.vaglio/regole.txt`.
+- **Approvazioni firmate** (Ed25519), legate al commit esatto: un nuovo commit le invalida.
+- **Registro d'audit append-only** con catena di hash SHA-256, verificabile.
+- `vaglio status ID` esce con 0 solo se la modifica e integrabile (test registrati +
+  approvazioni richieste dal livello): usabile da script e CI.
+
+Non ancora: server/API, interfaccia web, differenze semantiche, commenti, collegamento
+con Trama (vedi SPEC.md, roadmap).
+
+### Requisiti
+JDK 25 (testato con Temurin 25.0.5) e git nel `PATH`. Windows, Linux, macOS.
+
+### Build e test
+```
+./build.sh test        # Linux, macOS, Git Bash
+./build.ps1 test       # Windows PowerShell
+```
+Produce `out/vaglio.jar`. Senza `test` compila soltanto; `clean` toglie `out/`.
+
+### Uso rapido
+```
+java -jar out/vaglio.jar init                          # crea .vaglio/
+java -jar out/vaglio.jar key-gen claude                # chiave del revisore (pubblica nel repo, privata in ~/.vaglio/keys)
+java -jar out/vaglio.jar submit --head feat --base main --author ialocale --title "Nuova funzione"
+java -jar out/vaglio.jar list
+java -jar out/vaglio.jar tests 1 pass --as ci          # esito dei test per la testa attuale
+java -jar out/vaglio.jar approve 1 --as claude
+java -jar out/vaglio.jar status 1                      # 0 = integrabile
+java -jar out/vaglio.jar audit-verify
+```
+`--help` elenca tutti i comandi. Variabili d'ambiente (solo i nomi): `VAGLIO_USER`
+(autore/attore predefinito), `VAGLIO_HOME` (cartella delle chiavi private).
+
+Documentazione: [SPEC.md](SPEC.md), [docs/architettura.md](docs/architettura.md),
+[docs/sviluppo.md](docs/sviluppo.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md),
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## A cosa serve
 Far lavorare insieme **due IA** e una persona:
