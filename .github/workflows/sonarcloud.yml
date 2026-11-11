@@ -1,0 +1,47 @@
+name: SonarQube Cloud
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analisi e copertura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Scarica JaCoCo (checksum verificato)
+        env:
+          JACOCO_VERSION: 0.8.16
+          JACOCO_SHA256: a7b90535b30a7159dab62d8db0b276ed1f7bc73b7c2354d314503cd34b9c00ba
+        run: |
+          mkdir -p out
+          curl --fail --location --retry 3 --silent --show-error \
+            --output out/jacoco.zip \
+            "https://repo1.maven.org/maven2/org/jacoco/jacoco/${JACOCO_VERSION}/jacoco-${JACOCO_VERSION}.zip"
+          echo "${JACOCO_SHA256}  out/jacoco.zip" | sha256sum --check -
+          unzip -q out/jacoco.zip -d out/jacoco
+      - name: Compila, prova e genera la copertura
+        run: |
+          mkdir -p out/classes out/test out/reports
+          javac --release 25 -Xlint:all -Werror -encoding UTF-8 -d out/classes $(find src/main/java -name '*.java')
+          javac --release 25 -Xlint:all -Werror -encoding UTF-8 -cp out/classes -d out/test $(find src/test/java -name '*.java')
+          java -javaagent:out/jacoco/lib/jacocoagent.jar=destfile=out/jacoco.exec \
+            -cp out/classes:out/test vaglio.TestMain
+          java -jar out/jacoco/lib/jacococli.jar report out/jacoco.exec \
+            --classfiles out/classes --sourcefiles src/main/java --xml out/reports/jacoco.xml
+      - name: Analisi SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@e805d875275f728fac1885b413934be6d7c63f65 # v8.4.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
