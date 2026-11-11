@@ -3,6 +3,7 @@ package vaglio;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -28,9 +29,7 @@ final class Audit {
         try (FileChannel ch = FileChannel.open(file, StandardOpenOption.CREATE, StandardOpenOption.READ,
                 StandardOpenOption.WRITE)) {
             ch.lock(); // rilasciato alla chiusura del canale
-            ByteBuffer buf = ByteBuffer.allocate((int) ch.size());
-            while (buf.hasRemaining() && ch.read(buf) > 0) { /* legge tutto */ }
-            String all = new String(buf.array(), StandardCharsets.UTF_8);
+            String all = new String(Channels.newInputStream(ch).readNBytes((int) ch.size()), StandardCharsets.UTF_8);
             String[] lines = all.isEmpty() ? new String[0] : all.split("\n");
             String prev = GENESIS;
             if (lines.length > 0) {
