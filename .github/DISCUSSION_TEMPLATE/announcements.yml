@@ -1,0 +1,12 @@
+title: "[Annuncio] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Annunci di rilascio e cambiamenti importanti (solo per chi gestisce il repository).
+  - type: textarea
+    id: testo
+    attributes:
+      label: Annuncio
+    validations:
+      required: true
