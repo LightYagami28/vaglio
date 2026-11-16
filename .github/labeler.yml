@@ -1,0 +1,13 @@
+# Etichette per percorso (actions/labeler). Il workflow non esegue codice della PR.
+documentazione:
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md', 'docs/**', 'CITATION.cff']
+dipendenze:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/dependabot.yml', '.github/workflows/**']
+sicurezza:
+  - changed-files:
+      - any-glob-to-any-file: ['SECURITY.md']
+qualità:
+  - changed-files:
+      - any-glob-to-any-file: ['src/test/**', 'sonar-project.properties']

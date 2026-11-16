@@ -1,0 +1,29 @@
+# Set comune di etichette. Sincronizzato da .github/workflows/label-sync.yml
+# (EndBug/label-sync, delete-other-labels=false: le altre etichette restano).
+- name: bug
+  color: d73a4a
+  description: Qualcosa non funziona
+- name: miglioramento
+  color: a2eeef
+  description: Nuova funzione o miglioria
+  aliases: [enhancement]
+- name: documentazione
+  color: 0075ca
+  description: Documentazione da scrivere o correggere
+  aliases: [documentation]
+- name: sicurezza
+  color: b60205
+  description: Questione di sicurezza
+- name: dipendenze
+  color: 0366d6
+  description: Aggiornamento di dipendenze o strumenti di CI
+- name: qualità
+  color: 5319e7
+  description: Qualità del codice, test, analisi statica
+- name: domanda
+  color: d876e3
+  description: Richiesta di chiarimenti
+  aliases: [question]
+- name: roadmap
+  color: fbca04
+  description: Voce della ROADMAP
