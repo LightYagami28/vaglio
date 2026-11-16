@@ -1,0 +1,21 @@
+title: "[Idea] "
+labels: ["miglioramento"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proponi una funzione o una miglioria. Controlla prima la ROADMAP.md: potrebbe essere già prevista.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema da risolvere
+      description: Cosa non riesci a fare oggi?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Come dovrebbe funzionare, con un esempio d'uso se possibile.
+    validations:
+      required: true
