@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Se usi questo software, citalo come segue."
+type: software
+title: "Vaglio"
+abstract: "Revisione del codice su repository git: coda di revisione, classificazione banale/normale/sensibile, approvazioni firmate Ed25519 legate al commit, registro d'audit a catena di hash."
+version: 0.1.0
+date-released: "2026-10-31"
+authors:
+  - given-names: Alessandro
+    family-names: Maule
+    alias: Light
+repository-code: "https://github.com/LightYagami28/vaglio"
+keywords:
+  - "revisione del codice"
+  - "code review"
+  - "Ed25519"
+  - "audit"

@@ -3,3 +3,6 @@ contact_links:
   - name: Segnalazione di sicurezza
     url: mailto:maule2703@gmail.com
     about: Non aprire issue pubbliche per vulnerabilità.
+  - name: Domande e idee
+    url: https://github.com/LightYagami28/vaglio/discussions
+    about: Discussions del repository (Q&A, Ideas, Announcements).
