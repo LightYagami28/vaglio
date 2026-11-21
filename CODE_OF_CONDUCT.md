@@ -1,5 +1,7 @@
 # Contributor Covenant Code of Conduct
 
+[![Telegram: @LightYagami28](https://img.shields.io/badge/Telegram-%40LightYagami28-2AABEE?logo=telegram&logoColor=white)](https://t.me/lightyagami28)
+
 ## Our Pledge
 
 We as members, contributors, and leaders pledge to make participation in our
@@ -60,7 +62,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-maule2703@gmail.com.
+[@LightYagami28](https://t.me/lightyagami28) or [developer@lightyagami.dev](mailto:developer@lightyagami.dev).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

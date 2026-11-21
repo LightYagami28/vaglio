@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Segnalazione di sicurezza
-    url: mailto:maule2703@gmail.com
-    about: Non aprire issue pubbliche per vulnerabilità.
+  - name: Telegram (@LightYagami28)
+    url: https://t.me/lightyagami28
+    about: Non aprire issue pubbliche per vulnerabilità. Contatta @LightYagami28 su Telegram.
+  - name: Sicurezza (email)
+    url: mailto:developer@lightyagami.dev
+    about: Segnalazioni di sicurezza tramite email pubblica dedicata.
   - name: Domande e idee
     url: https://github.com/LightYagami28/vaglio/discussions
     about: Discussions del repository (Q&A, Ideas, Announcements).
