@@ -13,6 +13,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.util.HexFormat;
+import java.util.List;
 
 /**
  * Registro append-only con catena di hash: riga {@code seq|ora|attore|evento|dettaglio|hashPrec|hash}.
@@ -42,6 +43,17 @@ final class Audit {
             ch.position(ch.size());
             ch.write(ByteBuffer.wrap(line.getBytes(StandardCharsets.UTF_8)));
         }
+    }
+
+    /**
+     * Ultime {@code n} voci del registro, in ordine dal più vecchio al più recente.
+     * Un registro assente o {@code n == 0} restituisce una lista vuota.
+     */
+    static List<String> tail(Path file, int n) throws IOException {
+        if (n < 0) throw new IllegalArgumentException("numero di voci negativo: " + n);
+        if (n == 0 || !Files.exists(file)) return List.of();
+        List<String> righe = Files.readAllLines(file, StandardCharsets.UTF_8);
+        return List.copyOf(righe.subList(Math.max(0, righe.size() - n), righe.size()));
     }
 
     /** Numero di voci se la catena è integra, altrimenti IOException. */
