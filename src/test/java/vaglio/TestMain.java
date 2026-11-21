@@ -137,6 +137,29 @@ public final class TestMain {
         }
     }
 
+    static void t_audit_tail() throws Exception {
+        Path f = Files.createTempDirectory("vaglio-tail").resolve("audit.log");
+        eq(0, Audit.tail(f, 3).size(), "registro assente");
+        for (int i = 1; i <= 4; i++) Audit.append(f, "u", "e" + i, "d" + i);
+        List<String> ultime = Audit.tail(f, 2);
+        eq(2, ultime.size(), "due voci");
+        check(ultime.get(0).contains("|e3|") && ultime.get(1).contains("|e4|"), "ordine: " + ultime);
+        eq(4, Audit.tail(f, 99).size(), "piu' voci del presente");
+        eq(0, Audit.tail(f, 0).size(), "zero voci");
+        try {
+            Audit.tail(f, -1);
+            check(false, "numero negativo accettato");
+        } catch (IllegalArgumentException e) {
+            check(e.getMessage().contains("negativo"), e.getMessage());
+        }
+        Path repo = Files.createTempDirectory("vaglio-tail-cli");
+        eq(0, vaglio(repo, "init"), "init");
+        Audit.append(repo.resolve(".vaglio/audit.log"), "u", "evento", "dettaglio");
+        eq(0, vaglio(repo, "audit-tail", "1"), "cli audit-tail");
+        check(stdout.contains("|evento|"), stdout);
+        eq(2, vaglio(repo, "audit-tail", "x"), "numero non valido");
+    }
+
     // ---- firme ----
     static void t_firma_ed25519() throws Exception {
         Path repo = Files.createTempDirectory("vaglio-keys");
