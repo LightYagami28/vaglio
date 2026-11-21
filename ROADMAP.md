@@ -1,8 +1,12 @@
 # Roadmap
 
-Stato: Vaglio è alla versione 0.1.0 (primo nucleo funzionante). La fonte di dettaglio è la sezione «Roadmap» di [SPEC.md](SPEC.md), riletta e confrontata con il codice il 2026-11-16; questo file ne è la vista corta.
+Stato: Vaglio è alla versione 0.1.0 (primo nucleo funzionante). La fonte di dettaglio è la sezione «Roadmap» di [SPEC.md](SPEC.md), riletta e confrontata con il codice il 2026-11-21; questo file ne è la vista corta.
 
 Oggi non c'è un server: coda e stato vivono nel repository sotto `.vaglio/` (SPEC.md, «Limiti noti»).
+
+## Completato
+
+- `audit-tail [N]` e `Audit.tail`: lettura delle ultime voci del registro d'audit, convalidazione del conteggio e codice d'uscita 2 per valori non validi.
 
 ## Prossimi passi, in ordine di priorità
 
