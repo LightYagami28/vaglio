@@ -27,3 +27,8 @@ Vedi la sezione «Fuori ambito» di [SPEC.md](SPEC.md). Le decisioni ancora aper
 ## Come proporre una voce
 
 Apri una discussione nella categoria Ideas ([Discussions](https://github.com/LightYagami28/vaglio/discussions)); le voci accettate ricevono l'etichetta `roadmap`.
+
+## Verifica 2026-11-21
+
+Rianalisi completata: `./build.ps1 test` con JDK 25 e `-Xlint:all -Werror`
+(16 test superati, 0 falliti, 0 warning). Nessuna soppressione presente nei sorgenti.
