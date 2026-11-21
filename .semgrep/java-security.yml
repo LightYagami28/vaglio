@@ -1,0 +1,48 @@
+# Regole SAST applicate nella job `sast` della pipeline GitLab.
+rules:
+  - id: hash-debole
+    languages: [java]
+    severity: ERROR
+    message: "Hash debole (MD5/SHA-1): usare SHA-256 o superiore."
+    pattern: MessageDigest.getInstance("=~/^(MD5|SHA-1|SHA1)$/i")
+
+  - id: esecuzione-comando-runtime
+    languages: [java]
+    severity: ERROR
+    message: "Esecuzione di comando con Runtime.exec: usare ProcessBuilder con argomenti validati."
+    pattern: Runtime.getRuntime().exec(...)
+
+  - id: credenziale-hardcoded
+    languages: [java]
+    severity: ERROR
+    message: "Credenziale scritta nel codice: leggerla da configurazione o variabile d'ambiente."
+    patterns:
+      - pattern: $T $N = "...";
+      - metavariable-regex:
+          metavariable: $N
+          regex: (?i)^(password|passwd|secret|api_?key|access_?key|private_?key|token|client_?secret)$
+
+  - id: deserializzazione-non-attendibile
+    languages: [java]
+    severity: ERROR
+    message: "Deserializzazione di dati non attendibili: validare l'origine o usare un formato sicuro."
+    pattern: new ObjectInputStream(...)
+
+  - id: parser-xml-non-protetto
+    languages: [java]
+    severity: ERROR
+    message: "Factory XML senza disattivazione esplicita delle entita esterne (XXE)."
+    pattern-either:
+      - pattern: DocumentBuilderFactory.newInstance()
+      - pattern: SAXParserFactory.newInstance()
+      - pattern: XMLInputFactory.newFactory()
+
+  - id: casuale-per-segreto
+    languages: [java]
+    severity: ERROR
+    message: "Generatore casuale non crittografico per un valore sensibile: usare SecureRandom."
+    patterns:
+      - pattern: $T $N = new Random(...);
+      - metavariable-regex:
+          metavariable: $N
+          regex: (?i)(secret|token|password|key|nonce|salt)
