@@ -33,6 +33,7 @@ public final class Main {
               status ID                    esce 0 solo se la modifica e integrabile
               close ID [--as NOME]         toglie la modifica dalla coda
               audit-verify                 controlla la catena del registro d'audit
+              audit-tail [N]               mostra le ultime N voci (default 10)
               help | --help                questo testo
 
             Ambiente: VAGLIO_USER (autore/attore predefinito), VAGLIO_HOME (cartella chiavi private).
@@ -135,6 +136,17 @@ public final class Main {
                     out.println("Chiusa");
                 }
                 case "audit-verify" -> out.println("Registro integro: " + Audit.verify(rv.auditFile()) + " voci");
+                case "audit-tail" -> {
+                    int n = 10;
+                    if (pos.size() > 1) {
+                        try {
+                            n = Integer.parseInt(pos.get(1));
+                        } catch (NumberFormatException e) {
+                            throw new IllegalArgumentException("numero di voci non valido: " + pos.get(1));
+                        }
+                    }
+                    Audit.tail(rv.auditFile(), n).forEach(out::println);
+                }
                 default -> throw new IllegalArgumentException("comando sconosciuto: " + cmd + " (vedi --help)");
             }
             return 0;
