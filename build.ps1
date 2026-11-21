@@ -5,13 +5,19 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $lint = '-Xlint:all'
 function Run($exe) { & $exe @args; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+function Remove-Dir([string]$Path) {
+    if (Test-Path -LiteralPath $Path -PathType Container) {
+        Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction Stop
+        if (Test-Path -LiteralPath $Path) { throw "impossibile rimuovere $Path" }
+    }
+}
 # elenco sorgenti in un file argomenti di javac (percorsi con / e tra virgolette)
 function SourceList($dir, $out) {
     Get-ChildItem $dir -Recurse -Filter *.java | ForEach-Object { '"' + $_.FullName.Replace('\', '/') + '"' } |
         Set-Content $out -Encoding ascii
 }
-if ($Task -eq 'clean') { Remove-Item -Recurse -Force out -ErrorAction SilentlyContinue; exit 0 }
-Remove-Item -Recurse -Force out -ErrorAction SilentlyContinue
+if ($Task -eq 'clean') { Remove-Dir 'out'; exit 0 }
+Remove-Dir 'out'
 New-Item -ItemType Directory out/main, out/test | Out-Null
 SourceList src/main/java out/main.txt
 Run javac $lint -Werror --release 25 -d out/main '@out/main.txt'
