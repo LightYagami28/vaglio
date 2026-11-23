@@ -76,7 +76,10 @@ final class Review {
         String sha = Git.rev(repo, p.getProperty("head"));
         String decision = approve ? "approve" : "reject";
         String sig = Keys.sign(reviewer, message(id, sha, reviewer, decision));
-        int n = (int) p.stringPropertyNames().stream().filter(k -> k.startsWith("approval.")).count();
+        int n = p.stringPropertyNames().stream().filter(k -> k.startsWith("approval."))
+                .mapToInt(k -> {
+                    try { return Integer.parseInt(k.substring(9)); } catch (NumberFormatException e) { return -1; }
+                }).max().orElse(0);
         p.setProperty("approval." + (n + 1), reviewer + "|" + decision + "|" + sha + "|" + sig);
         save(id, p);
         Audit.append(audit, reviewer, decision, "#" + id + " " + sha);
@@ -110,8 +113,10 @@ final class Review {
         else if (!sha.equals(p.getProperty("testsSha"))) why.add("test registrati su un commit diverso dalla testa");
         // l'ultima decisione valida di ogni revisore, sul commit attuale, con firma verificata
         Map<String, String> last = new LinkedHashMap<>();
-        for (String k : p.stringPropertyNames().stream().sorted(Comparator.comparingInt(
-                s -> s.startsWith("approval.") ? Integer.parseInt(s.substring(9)) : -1)).toList()) {
+        for (String k : p.stringPropertyNames().stream().sorted(Comparator.comparingInt(s -> {
+            if (!s.startsWith("approval.")) return -1;
+            try { return Integer.parseInt(s.substring(9)); } catch (NumberFormatException e) { return -1; }
+        })).toList()) {
             if (!k.startsWith("approval.")) continue;
             String[] f = p.getProperty(k).split("\\|");
             if (f.length == 4 && f[2].equals(sha) && !f[0].equals(p.getProperty("author"))
