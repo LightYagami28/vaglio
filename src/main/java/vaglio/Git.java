@@ -17,11 +17,27 @@ final class Git {
         cmd.addAll(List.of(args));
         Process p = new ProcessBuilder(cmd).directory(dir.toFile()).start();
         p.getOutputStream().close();
+        byte[][] err = new byte[1][];
+        Thread t = new Thread(() -> {
+            try {
+                err[0] = p.getErrorStream().readAllBytes();
+            } catch (IOException e) {
+                err[0] = new byte[0];
+            }
+        });
+        t.setDaemon(true);
+        t.start();
         byte[] out = p.getInputStream().readAllBytes();
-        byte[] err = p.getErrorStream().readAllBytes();
+        try {
+            t.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException(e);
+        }
         try {
             if (p.waitFor() != 0) {
-                throw new IOException("git " + String.join(" ", args) + ": " + new String(err, StandardCharsets.UTF_8).trim());
+                String msg = err[0] == null ? "" : new String(err[0], StandardCharsets.UTF_8).trim();
+                throw new IOException("git " + String.join(" ", args) + ": " + msg);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
