@@ -5,10 +5,14 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $lint = '-Xlint:all'
 function Run($exe) { & $exe @args; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
-function Remove-Dir([string]$Path) {
+function Remove-Dir {
+    [CmdletBinding(SupportsShouldProcess)]
+    param([string]$Path)
     if (Test-Path -LiteralPath $Path -PathType Container) {
-        Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction Stop
-        if (Test-Path -LiteralPath $Path) { throw "impossibile rimuovere $Path" }
+        if ($PSCmdlet.ShouldProcess($Path, 'Rimuovi cartella')) {
+            Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction Stop
+            if (Test-Path -LiteralPath $Path) { throw "impossibile rimuovere $Path" }
+        }
     }
 }
 # elenco sorgenti in un file argomenti di javac (percorsi con / e tra virgolette)
