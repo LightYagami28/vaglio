@@ -1,5 +1,5 @@
 # Vaglio
-![License](https://img.shields.io/github/license/LightYagami28/vaglio) ![Version](https://img.shields.io/badge/version-0.1.0-informational) ![Stars](https://img.shields.io/github/stars/LightYagami28/vaglio)
+![Linguaggio](https://img.shields.io/badge/Linguaggio-Java-b07219) ![Licenza](https://img.shields.io/badge/Licenza-Proprietaria-red) ![Versione](https://img.shields.io/badge/Versione-0.1.0-blue)
 
 Sistema di revisione del codice proprietario di Light, ispirato ai **principi** di
 Antique, lo strumento di revisione che Anthropic ha costruito insieme a Scion
