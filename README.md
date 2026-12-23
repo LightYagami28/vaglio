@@ -1,5 +1,5 @@
 # Vaglio
-![CI](https://github.com/LightYagami28/vaglio/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/github/license/LightYagami28/vaglio) ![Stars](https://img.shields.io/github/stars/LightYagami28/vaglio)
+![License](https://img.shields.io/github/license/LightYagami28/vaglio) ![Stars](https://img.shields.io/github/stars/LightYagami28/vaglio)
 
 Sistema di revisione del codice proprietario di Light, ispirato ai **principi** di
 Antique, lo strumento di revisione che Anthropic ha costruito insieme a Scion
@@ -49,6 +49,17 @@ java -jar out/vaglio.jar audit-verify
 `--help` elenca tutti i comandi. Variabili d'ambiente (solo i nomi): `VAGLIO_USER`
 (autore/attore predefinito), `VAGLIO_HOME` (cartella delle chiavi private).
 
+### Struttura
+| Percorso | Ruolo |
+|---|---|
+| `src/main/java/vaglio` | `Main` (CLI), `Review` (coda e stato), `Rules` (classificazione), `Keys` (chiavi), `Audit` (registro), `Git` (ponte git) |
+| `src/test/java/vaglio` | test (`TestMain`, senza framework esterni) |
+| `build.sh`, `build.ps1`, `Makefile` | compilazione, test e pulizia |
+| `docs/` | architettura, sviluppo, indice e ADR |
+| `out/` | artefatti di build (ignorata da git) |
+
+La CI GitLab (`.gitlab-ci.yml`) esegue build e test su JDK 25 Temurin e l'analisi SAST con Semgrep.
+
 Documentazione: [SPEC.md](SPEC.md), [docs/architettura.md](docs/architettura.md),
 [docs/sviluppo.md](docs/sviluppo.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md),
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -95,7 +106,7 @@ semantica e politiche per cartella), `vaglio-server` (API e code), `vaglio-web`
 (interfaccia), `vaglio-cli`, `vaglio-ponte-git` (revisione su repository git durante
 la transizione), `vaglio-audit`.
 
-Licenza: proprietaria, tutti i diritti riservati a Light.
+Licenza: proprietaria, tutti i diritti riservati a Light. Autore: Light (Alessandro Maule), vedi [AUTHORS.md](AUTHORS.md).
 
 ## Altri documenti
 [ROADMAP.md](ROADMAP.md), [FAQ.md](FAQ.md), [ARCHITECTURE.md](ARCHITECTURE.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md), [GLOSSARY.md](GLOSSARY.md), [docs/adr/](docs/adr/README.md), [SUPPORT.md](SUPPORT.md), [AUTHORS.md](AUTHORS.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Con `make` (vedi `Makefile`) si richiamano gli stessi script di build e test.
