@@ -1,16 +1,28 @@
 # Vaglio
-![License](https://img.shields.io/github/license/LightYagami28/vaglio) ![Stars](https://img.shields.io/github/stars/LightYagami28/vaglio)
+![License](https://img.shields.io/github/license/LightYagami28/vaglio) ![Version](https://img.shields.io/badge/version-0.1.0-informational) ![Stars](https://img.shields.io/github/stars/LightYagami28/vaglio)
 
 Sistema di revisione del codice proprietario di Light, ispirato ai **principi** di
 Antique, lo strumento di revisione che Anthropic ha costruito insieme a Scion
 (<https://www.anthropic.com/engineering/redesigning-source-control>). Codice tutto
 nostro, senza librerie di terzi, per Windows, Linux e macOS.
 
-Prodotto **indipendente** da Trama (`E:\repo\trama`): ci parla tramite API e puÃ²
+Prodotto **indipendente** da Trama (`E:\repo\trama`): ci parla tramite API e può
 funzionare anche con git durante la transizione. Serve tutti i progetti di Light.
 
 Stato: **primo nucleo funzionante (v0.1.0)**, funziona su repository git. Il resto di
 questo documento descrive la direzione del prodotto (roadmap in [SPEC.md](SPEC.md)).
+
+## Indice
+- [Nucleo attuale](#nucleo-attuale)
+- [A cosa serve](#a-cosa-serve)
+- [Approvazione semantica](#approvazione-semantica)
+- [Funzioni](#funzioni)
+- [Collegamenti](#collegamenti)
+- [Moduli previsti](#moduli-previsti)
+- [Contribuire](#contribuire)
+- [Sicurezza](#sicurezza)
+- [Altri documenti](#altri-documenti)
+- [Documentazione](#documentazione)
 
 ## Nucleo attuale
 Implementato e testato (Java, solo JDK, nessuna libreria di terzi):
@@ -69,33 +81,33 @@ Far lavorare insieme **due IA** e una persona:
 
 | Chi | Ruolo in Vaglio |
 |---|---|
-| Light | decide le prioritÃ , approva ciÃ² che vuole vedere, ha l'ultima parola |
+| Light | decide le priorità, approva ciò che vuole vedere, ha l'ultima parola |
 | Claude | architetto e revisore finale; integra su `main` dopo test e revisione |
 | IA locale | lavora sempre; le sue modifiche entrano nella coda di revisione, mai direttamente su `main` |
 
 ## Approvazione semantica
 Vaglio capisce **che tipo di modifica** ha davanti e chiede la revisione giusta:
 
-- **banale**: commenti, documentazione, formattazione, rinomine senza effetti â bastano i test;
-- **normale**: logica circoscritta e coperta da test â revisione rapida;
+- **banale**: commenti, documentazione, formattazione, rinomine senza effetti → bastano i test;
+- **normale**: logica circoscritta e coperta da test → revisione rapida;
 - **sensibile**: sicurezza, crittografia, permessi, formati di dati, rete,
-  generatore del mondo, migrazioni â revisione attenta di Claude e, se Light lo
+  generatore del mondo, migrazioni → revisione attenta di Claude e, se Light lo
   vuole, anche sua.
 
 Le regole sono scritte per cartella e per tipo di file, versionate insieme al codice.
 
 ## Funzioni
-- Code di revisione per persona e per IA, con prioritÃ .
+- Code di revisione per persona e per IA, con priorità.
 - Differenze leggibili, anche semantiche (cosa cambia nel comportamento, non solo nelle righe).
 - Commenti, richieste di modifica, approvazioni firmate.
 - Collegamento con i test della CI e con le metriche (prestazioni, realismo del mondo).
-- Stato della modifica interrogabile via API ("quando Ã¨ entrata", "chi l'ha approvata"),
-  cosÃ¬ gli altri strumenti non devono scorrere la storia.
+- Stato della modifica interrogabile via API ("quando è entrata", "chi l'ha approvata"),
+  così gli altri strumenti non devono scorrere la storia.
 - Registro d'audit immutabile di ogni decisione (utile per NIS2 e CRA).
 - Interfaccia web e riga di comando nostre.
 
 ## Collegamenti
-- **Trama**: legge changeset e differenze, comunica alla coda d'integrazione cosa Ã¨
+- **Trama**: legge changeset e differenze, comunica alla coda d'integrazione cosa è
   approvato.
 - **Officina** (in futuro, il GitHub nostro): Vaglio ne diventa la sezione di revisione.
 - **Memoria del progetto**: ogni revisione resta collegata a decisioni e motivazioni.
@@ -107,6 +119,12 @@ semantica e politiche per cartella), `vaglio-server` (API e code), `vaglio-web`
 la transizione), `vaglio-audit`.
 
 Licenza: proprietaria, tutti i diritti riservati a Light. Autore: Light (Alessandro Maule), vedi [AUTHORS.md](AUTHORS.md).
+
+## Contribuire
+Cambiamenti non banali: prima una issue o una [Discussion](https://github.com/LightYagami28/vaglio/discussions). Ramo dedicato, commit firmati GPG, test aggiornati. Dettagli in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Sicurezza
+Segnalazioni in privato con i canali di [SECURITY.md](SECURITY.md); non aprire issue pubbliche con dettagli sfruttabili.
 
 ## Altri documenti
 [ROADMAP.md](ROADMAP.md), [FAQ.md](FAQ.md), [ARCHITECTURE.md](ARCHITECTURE.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md), [GLOSSARY.md](GLOSSARY.md), [docs/adr/](docs/adr/README.md), [SUPPORT.md](SUPPORT.md), [AUTHORS.md](AUTHORS.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Con `make` (vedi `Makefile`) si richiamano gli stessi script di build e test.

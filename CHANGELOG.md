@@ -12,9 +12,11 @@ Tutte le modifiche rilevanti sono qui, nel formato di [Keep a Changelog](https:/
 ### Modificato
 - SPEC aggiornata e verificabile contro il codice (2026-11-11).
 - Dependabot: controllo settimanale, massimo 5 PR aperte, cooldown di 7 giorni.
+- README: badge della versione, indice, sezioni "Contribuire" e "Sicurezza".
 
 ### Corretto
 - Lettura del registro d'audit senza ciclo di lettura parziale.
+- README: caratteri accentati e frecce corrotti da doppia codifica UTF-8.
 - Test estesi a riga di comando, regole, chiavi, audit, git e stato di integrazione.
 
 ## 0.1.0 - 2026-10-31
